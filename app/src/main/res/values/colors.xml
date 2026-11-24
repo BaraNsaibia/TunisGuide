@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Identity Palette -->
+    <color name="primary">#164E63</color>
+    <color name="primary_dark">#0F3746</color>
+    <color name="primary_light">#206B87</color>
+    <color name="secondary">#2A9D8F</color>
+    <color name="secondary_dark">#1F756B</color>
+    <color name="accent_sand">#E9C89B</color>
+    <color name="accent_warm">#E76F51</color>
+    <color name="accent_gold">#F4A261</color>
+
+    <!-- Neutrals -->
+    <color name="background_light">#F8F7F2</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="card_elevated">#FFFFFF</color>
+    <color name="card_stroke">#E5E3DB</color>
+    <color name="divider">#ECEAE4</color>
+
+    <!-- Typography Colors -->
+    <color name="text_navy">#172B3A</color>
+    <color name="text_secondary">#607282</color>
+    <color name="text_muted">#8E9CA9</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_secondary">#FFFFFF</color>
+
+    <!-- Functional States -->
+    <color name="chip_selected_bg">#164E63</color>
+    <color name="chip_unselected_bg">#EAE8DF</color>
+    <color name="heart_red">#E63946</color>
+    <color name="overlay_scrim_dark">#80000000</color>
+    <color name="overlay_gradient_start">#00000000</color>
+    <color name="overlay_gradient_end">#B30E2633</color>
+    <color name="weather_card_bg">#1A2A9D8F</color>
+    <color name="badge_nature">#2E7D32</color>
+    <color name="badge_beach">#0288D1</color>
+    <color name="badge_history">#8D6E63</color>
+    <color name="badge_desert">#D97706</color>
+    <color name="badge_culture">#7B1FA2</color>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TunisGuide</string>
+    <string name="tagline">Discover Tunisia, One Destination at a Time.</string>
+    <string name="welcome_headline">Where do you want to explore?</string>
+    <string name="search_hint">Search destinations, cities, governorates…</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All</string>
+    <string name="cat_beaches">Beaches</string>
+    <string name="cat_historical">Historical</string>
+    <string name="cat_nature">Nature</string>
+    <string name="cat_desert">Desert</string>
+    <string name="cat_culture">Culture</string>
+
+    <!-- Section Titles -->
+    <string name="section_categories">Explore Categories</string>
+    <string name="section_popular">Popular Destinations</string>
+    <string name="section_recommended">Recommended For You</string>
+    <string name="section_featured">Featured Destination</string>
+    <string name="view_all">View All</string>
+
+    <!-- Details Screen -->
+    <string name="historical_overview">Historical Overview</string>
+    <string name="key_attractions">Key Attractions</string>
+    <string name="live_weather">Live Weather (Open-Meteo API)</string>
+    <string name="coordinates">Geographic Coordinates</string>
+    <string name="btn_view_map">Explore on Map</string>
+    <string name="share_destination">Share Destination</string>
+    <string name="added_to_favorites">Added to favorites</string>
+    <string name="removed_from_favorites">Removed from favorites</string>
+
+    <!-- Weather labels -->
+    <string name="humidity">Humidity</string>
+    <string name="wind_speed">Wind</string>
+    <string name="temp_celsius">°C</string>
+    <string name="loading_weather">Retrieving weather telemetry…</string>
+    <string name="weather_error">Weather unavailable</string>
+    <string name="weather_retry">Retry</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">My Saved Places</string>
+    <string name="no_favorites_title">No Favorites Yet</string>
+    <string name="no_favorites_desc">Tap the heart icon on any destination to save it here for quick access offline.</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="user_name">Tunisia Explorer</string>
+    <string name="user_status">Adventure &amp; Heritage Traveler</string>
+    <string name="stat_destinations">12 Dest.</string>
+    <string name="stat_favorites">Favorites</string>
+    <string name="stat_region">24 Gov.</string>
+    <string name="settings_language">Language Preference</string>
+    <string name="settings_about">About TunisGuide</string>
+    <string name="settings_about_desc">TunisGuide is a premier travel application designed for discovering Tunisia\'s most celebrated historical monuments, Mediterranean coastlines, oasis retreats, and Saharan wonders.</string>
+    <string name="settings_version">Version 1.0.0 (Build 2026.1)</string>
+    <string name="settings_author">University Practical Examination Project</string>
+    <string name="settings_apis">Powered by Open-Meteo &amp; OpenStreetMap</string>
+
+    <!-- Filter & Sort -->
+    <string name="sort_popular">Sort: Most Popular</string>
+    <string name="sort_name">Sort: A-Z</string>
+    <string name="sort_rating">Sort: Highest Rated</string>
+    <string name="all_governorates">All Governorates</string>
+</resources>

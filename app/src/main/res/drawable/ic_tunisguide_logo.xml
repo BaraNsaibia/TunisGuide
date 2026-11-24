@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+  <!-- Outer circular badge with elegant border -->
+  <path
+      android:fillColor="#164E63"
+      android:pathData="M60,4 C29.1,4 4,29.1 4,60 C4,90.9 29.1,116 60,116 C90.9,116 116,90.9 116,60 C116,29.1 90.9,4 60,4 Z"/>
+  <path
+      android:strokeColor="#E9C89B"
+      android:strokeWidth="3"
+      android:fillColor="#00000000"
+      android:pathData="M60,10 C32.4,10 10,32.4 10,60 C10,87.6 32.4,110 60,110 C87.6,110 110,87.6 110,60 C110,32.4 87.6,10 60,10 Z"/>
+  <!-- Mediterranean waves / sand dune curve -->
+  <path
+      android:fillColor="#2A9D8F"
+      android:pathData="M24,78 C38,68 50,86 66,74 C80,64 96,78 96,78 L96,96 C86,104 74,106 60,106 C46,106 34,102 24,94 Z"/>
+  <!-- Traditional Moorish Keyhole Arch in Warm Sand -->
+  <path
+      android:fillColor="#E9C89B"
+      android:pathData="M60,26 C47,26 38,36 38,48 C38,56 42,62 46,66 L46,82 L74,82 L74,66 C78,62 82,56 82,48 C82,36 73,26 60,26 Z"/>
+  <path
+      android:fillColor="#164E63"
+      android:pathData="M60,34 C52,34 46,40 46,48 C46,53 49,57 52,60 L52,78 L68,78 L68,60 C71,57 74,53 74,48 C74,40 68,34 60,34 Z"/>
+  <!-- Star of the Orient / Tunisia emblem accent -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M60,44 L62.5,50 L68.5,50 L63.8,53.5 L65.5,59.5 L60,56 L54.5,59.5 L56.2,53.5 L51.5,50 L57.5,50 Z"/>
+</vector>
