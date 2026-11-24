@@ -171,7 +171,9 @@ public class DestinationDetailActivity extends AppCompatActivity {
         tvWeatherError.setVisibility(View.GONE);
 
         RetrofitClient.getWeatherService()
-                .getForecast(destination.getLatitude(), destination.getLongitude(), true, "relativehumidity_2m")
+                .getForecastWithCurrent(destination.getLatitude(), destination.getLongitude(),
+                        "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+                        true, "relativehumidity_2m")
                 .enqueue(new Callback<WeatherResponse>() {
                     @Override
                     public void onResponse(Call<WeatherResponse> call, Response<WeatherResponse> response) {

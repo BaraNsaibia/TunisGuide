@@ -1,6 +1,8 @@
 package com.tunisguide.fragments;
 
 import android.app.AlertDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,10 +20,13 @@ import com.tunisguide.database.DatabaseHelper;
 
 public class ProfileFragment extends Fragment {
 
+    private static final String PREFS_NAME = "tunisguide_prefs";
+    private static final String KEY_LANGUAGE_INDEX = "pref_language_index";
+
     private TextView tvFavoritesCount, tvCurrentLanguage;
     private MaterialCardView cardLanguage;
 
-    private String[] languages = {"English (US)", "Français (French)", "العربية (Arabic)"};
+    private final String[] languages = {"English (US)", "Français (French)", "العربية (Arabic)"};
     private int selectedLanguageIndex = 0;
 
     @Nullable
@@ -37,6 +42,7 @@ public class ProfileFragment extends Fragment {
         tvCurrentLanguage = view.findViewById(R.id.tvCurrentLanguage);
         cardLanguage = view.findViewById(R.id.cardLanguagePreference);
 
+        loadLanguagePreference();
         cardLanguage.setOnClickListener(v -> showLanguageDialog());
     }
 
@@ -46,6 +52,16 @@ public class ProfileFragment extends Fragment {
         if (getContext() != null) {
             int count = DatabaseHelper.getInstance(requireContext()).getFavoriteCount();
             tvFavoritesCount.setText(String.valueOf(count));
+            loadLanguagePreference();
+        }
+    }
+
+    private void loadLanguagePreference() {
+        if (getContext() == null) return;
+        SharedPreferences prefs = requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        selectedLanguageIndex = prefs.getInt(KEY_LANGUAGE_INDEX, 0);
+        if (selectedLanguageIndex >= 0 && selectedLanguageIndex < languages.length) {
+            tvCurrentLanguage.setText(languages[selectedLanguageIndex]);
         }
     }
 
@@ -55,6 +71,8 @@ public class ProfileFragment extends Fragment {
         builder.setSingleChoiceItems(languages, selectedLanguageIndex, (dialog, which) -> {
             selectedLanguageIndex = which;
             tvCurrentLanguage.setText(languages[selectedLanguageIndex]);
+            SharedPreferences prefs = requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            prefs.edit().putInt(KEY_LANGUAGE_INDEX, selectedLanguageIndex).apply();
             Toast.makeText(requireContext(), "Language preference updated to " + languages[selectedLanguageIndex], Toast.LENGTH_SHORT).show();
             dialog.dismiss();
         });

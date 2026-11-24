@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_MAP_DESTINATION_ID = "extra_map_dest_id";
 
     private BottomNavigationView bottomNav;
+    private boolean isNavigatingProgrammatically = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +58,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupNavigation() {
         bottomNav.setOnItemSelectedListener(item -> {
+            if (isNavigatingProgrammatically) {
+                return true;
+            }
             int itemId = item.getItemId();
             Fragment selected = null;
             if (itemId == R.id.navigation_home) {
@@ -100,7 +104,9 @@ public class MainActivity extends AppCompatActivity {
             fragment.setArguments(args);
         }
 
+        isNavigatingProgrammatically = true;
         bottomNav.setSelectedItemId(tabId);
+        isNavigatingProgrammatically = false;
         loadFragment(fragment, false);
     }
 

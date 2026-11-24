@@ -124,10 +124,22 @@ public class MapFragment extends Fragment implements CategoryAdapter.OnCategoryS
         mapController = mapView.getController();
         mapController.setZoom(DEFAULT_ZOOM);
         mapController.setCenter(TUNISIA_CENTER);
+
+        // Tap empty map area to dismiss preview card
+        mapView.getOverlays().add(0, new org.osmdroid.views.overlay.Overlay() {
+            @Override
+            public boolean onSingleTapConfirmed(android.view.MotionEvent e, MapView mapView) {
+                if (cardPreview != null && cardPreview.getVisibility() == View.VISIBLE) {
+                    cardPreview.setVisibility(View.GONE);
+                    return true;
+                }
+                return false;
+            }
+        });
     }
 
     private void setupCategories() {
-        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical", "Desert", "Nature");
+        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical Places", "Desert", "Nature");
         categoryAdapter = new CategoryAdapter(requireContext(), categories, this);
         rvCategories.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         rvCategories.setAdapter(categoryAdapter);
@@ -213,12 +225,22 @@ public class MapFragment extends Fragment implements CategoryAdapter.OnCategoryS
 
     public void focusDestination(int destId) {
         this.targetDestinationId = destId;
+        if (getContext() == null) return;
         Destination dest = DestinationRepository.getInstance().getDestinationById(requireContext(), destId);
         if (dest != null && mapController != null) {
             GeoPoint point = new GeoPoint(dest.getLatitude(), dest.getLongitude());
-            mapController.setZoom(13.5);
-            mapController.animateTo(point);
-            showPreview(dest);
+            Runnable centerAction = () -> {
+                if (mapController != null && getContext() != null) {
+                    mapController.setZoom(13.5);
+                    mapController.animateTo(point);
+                    showPreview(dest);
+                }
+            };
+            if (mapView.getWidth() > 0) {
+                centerAction.run();
+            } else {
+                mapView.post(centerAction);
+            }
         }
     }
 

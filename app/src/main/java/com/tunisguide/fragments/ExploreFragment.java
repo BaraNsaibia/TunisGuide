@@ -90,7 +90,7 @@ public class ExploreFragment extends Fragment implements
     }
 
     private void setupCategories() {
-        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical", "Desert", "Nature");
+        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical Places", "Desert", "Nature");
         categoryAdapter = new CategoryAdapter(requireContext(), categories, this);
         rvExploreCategories.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         rvExploreCategories.setAdapter(categoryAdapter);

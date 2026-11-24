@@ -5,7 +5,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import com.tunisguide.api.CurrentData;
 import com.tunisguide.api.CurrentWeather;
+import com.tunisguide.api.WeatherResponse;
 import com.tunisguide.data.DestinationRepository;
 import com.tunisguide.models.Destination;
 
@@ -52,6 +54,11 @@ public class DestinationRepositoryTest {
             assertEquals("Historical", d.getCategory());
         }
 
+        // Test "Historical Places" category alias matching
+        List<Destination> historicalPlaces = repository.filterDestinations(null, null, "Historical Places", null);
+        assertNotNull(historicalPlaces);
+        assertEquals(historical.size(), historicalPlaces.size());
+
         List<Destination> desert = repository.filterDestinations(null, null, "Desert", null);
         assertNotNull(desert);
         assertFalse(desert.isEmpty());
@@ -69,8 +76,38 @@ public class DestinationRepositoryTest {
 
     @Test
     public void testWeatherCodeInterpretation() {
-        CurrentWeather weather = new CurrentWeather();
-        // Since fields are private or mapped by gson, verify helper logic
-        assertNotNull(weather);
+        assertEquals("Clear Sky", new CurrentWeather(25.0, 10.0, 180, 0, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Mainly Clear", new CurrentWeather(25.0, 10.0, 180, 1, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Partly Cloudy", new CurrentWeather(25.0, 10.0, 180, 2, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Overcast", new CurrentWeather(25.0, 10.0, 180, 3, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Foggy", new CurrentWeather(25.0, 10.0, 180, 45, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Drizzle", new CurrentWeather(25.0, 10.0, 180, 51, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Rain Showers", new CurrentWeather(25.0, 10.0, 180, 61, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Snow Fall", new CurrentWeather(25.0, 10.0, 180, 71, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Thunderstorm", new CurrentWeather(25.0, 10.0, 180, 95, 1, "2026-11-24T12:00").getWeatherDescription());
+        assertEquals("Pleasant", new CurrentWeather(25.0, 10.0, 180, 999, 1, "2026-11-24T12:00").getWeatherDescription());
+    }
+
+    @Test
+    public void testLiveHumidityResolution() {
+        // Test resolution using current block
+        CurrentData currentData = new CurrentData("2026-11-24T15:15", 22.5, 48.0, 0, 12.0);
+        WeatherResponse respWithCurrent = new WeatherResponse(currentData, null, null);
+        assertEquals(48.0, respWithCurrent.getCurrentHumidity(), 0.01);
+
+        // Test fallback to default if all null
+        WeatherResponse emptyResp = new WeatherResponse();
+        assertEquals(55.0, emptyResp.getCurrentHumidity(), 0.01);
+    }
+
+    @Test
+    public void testGetAllGovernorates() {
+        List<String> govs = repository.getAllGovernorates();
+        assertNotNull(govs);
+        assertTrue(govs.size() > 5);
+        assertEquals("All Governorates", govs.get(0));
+        assertTrue(govs.contains("Tunis"));
+        assertTrue(govs.contains("Mahdia"));
+        assertTrue(govs.contains("Kebili"));
     }
 }

@@ -271,7 +271,10 @@ public class DestinationRepository {
         syncFavorites(context);
         List<Destination> filtered = new ArrayList<>();
         for (Destination d : allDestinations) {
-            boolean matchesCategory = (category == null || category.equalsIgnoreCase("All") || d.getCategory().equalsIgnoreCase(category));
+            boolean matchesCategory = (category == null || category.equalsIgnoreCase("All") ||
+                    d.getCategory().equalsIgnoreCase(category) ||
+                    (category.equalsIgnoreCase("Historical Places") && d.getCategory().equalsIgnoreCase("Historical")) ||
+                    (category.equalsIgnoreCase("Historical") && d.getCategory().equalsIgnoreCase("Historical Places")));
             boolean matchesGov = (governorate == null || governorate.equalsIgnoreCase("All") || governorate.equalsIgnoreCase("All Governorates") || d.getGovernorate().equalsIgnoreCase(governorate));
             boolean matchesQuery = true;
             if (query != null && !query.trim().isEmpty()) {

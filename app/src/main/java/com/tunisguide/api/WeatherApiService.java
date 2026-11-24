@@ -12,4 +12,13 @@ public interface WeatherApiService {
             @Query("current_weather") boolean currentWeather,
             @Query("hourly") String hourly
     );
+
+    @GET("v1/forecast")
+    Call<WeatherResponse> getForecastWithCurrent(
+            @Query("latitude") double latitude,
+            @Query("longitude") double longitude,
+            @Query("current") String current,
+            @Query("current_weather") boolean currentWeather,
+            @Query("hourly") String hourly
+    );
 }

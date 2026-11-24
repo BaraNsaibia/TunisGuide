@@ -89,7 +89,7 @@ public class HomeFragment extends Fragment implements
     }
 
     private void setupCategories() {
-        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical", "Desert", "Nature");
+        List<String> categories = Arrays.asList("All", "Culture", "Beaches", "Historical Places", "Desert", "Nature");
         categoryAdapter = new CategoryAdapter(requireContext(), categories, this);
         rvCategories.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         rvCategories.setAdapter(categoryAdapter);
@@ -200,9 +200,7 @@ public class HomeFragment extends Fragment implements
 
     @Override
     public void onFavoriteClick(Destination destination, boolean isFavorite) {
-        if (featuredDestination != null && featuredDestination.getId() == destination.getId()) {
-            updateFeaturedFavoriteIcon(isFavorite);
-        }
+        refreshData();
     }
 
     private void openDetails(Destination destination) {

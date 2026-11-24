@@ -21,6 +21,18 @@ public class CurrentWeather {
     @SerializedName("time")
     private String time;
 
+    public CurrentWeather() {
+    }
+
+    public CurrentWeather(double temperature, double windspeed, double winddirection, int weatherCode, int isDay, String time) {
+        this.temperature = temperature;
+        this.windspeed = windspeed;
+        this.winddirection = winddirection;
+        this.weatherCode = weatherCode;
+        this.isDay = isDay;
+        this.time = time;
+    }
+
     public double getTemperature() { return temperature; }
     public double getWindspeed() { return windspeed; }
     public double getWinddirection() { return winddirection; }
