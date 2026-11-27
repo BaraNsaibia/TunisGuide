@@ -70,4 +70,20 @@
     <string name="sort_name">Sort: A-Z</string>
     <string name="sort_rating">Sort: Highest Rated</string>
     <string name="all_governorates">All Governorates</string>
+
+    <!-- Authentication & Session -->
+    <string name="auth_login">Login</string>
+    <string name="auth_register">Register</string>
+    <string name="auth_welcome_back">Welcome Back</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_login_subtitle">Sign in to explore Tunisia &amp; sync your ratings</string>
+    <string name="auth_register_subtitle">Register a new traveler account locally</string>
+    <string name="auth_fullname_label">Full Name</string>
+    <string name="auth_email_label">Email Address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_confirm_password_label">Confirm Password</string>
+    <string name="auth_btn_login">Sign In</string>
+    <string name="auth_btn_register">Create Account</string>
+    <string name="auth_logout">Déconnexion</string>
+    <string name="auth_logout_desc">Sign out &amp; return to Login / Register</string>
 </resources>

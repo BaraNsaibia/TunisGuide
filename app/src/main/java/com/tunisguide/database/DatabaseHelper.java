@@ -6,12 +6,14 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.tunisguide.utils.SessionManager;
+
 import java.util.HashSet;
 import java.util.Set;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "tunisguide.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     public static final String TABLE_FAVORITES = "favorites";
     public static final String COLUMN_ID = "destination_id";
@@ -21,6 +23,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_RATING_DEST_ID = "destination_id";
     public static final String COLUMN_RATING_VALUE = "rating";
     public static final String COLUMN_RATING_TIMESTAMP = "timestamp";
+
+    public static final String TABLE_USERS = "users";
+    public static final String COLUMN_USER_ID = "id";
+    public static final String COLUMN_USER_NAME = "full_name";
+    public static final String COLUMN_USER_EMAIL = "email";
+    public static final String COLUMN_USER_PASSWORD = "password";
+    public static final String COLUMN_USER_ROLE = "role";
 
     private static DatabaseHelper instance;
 
@@ -47,6 +56,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMN_RATING_VALUE + " REAL NOT NULL, " +
                 COLUMN_RATING_TIMESTAMP + " INTEGER NOT NULL)";
         db.execSQL(createRatingsTable);
+
+        createUsersTableAndSeedMainAccount(db);
     }
 
     @Override
@@ -58,6 +69,70 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     COLUMN_RATING_TIMESTAMP + " INTEGER NOT NULL)";
             db.execSQL(createRatingsTable);
         }
+        if (oldVersion < 3) {
+            createUsersTableAndSeedMainAccount(db);
+        }
+    }
+
+    private void createUsersTableAndSeedMainAccount(SQLiteDatabase db) {
+        String createUsersTable = "CREATE TABLE IF NOT EXISTS " + TABLE_USERS + " (" +
+                COLUMN_USER_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COLUMN_USER_NAME + " TEXT NOT NULL, " +
+                COLUMN_USER_EMAIL + " TEXT UNIQUE NOT NULL, " +
+                COLUMN_USER_PASSWORD + " TEXT NOT NULL, " +
+                COLUMN_USER_ROLE + " TEXT NOT NULL)";
+        db.execSQL(createUsersTable);
+
+        ContentValues mainUser = new ContentValues();
+        mainUser.put(COLUMN_USER_NAME, SessionManager.MAIN_ACCOUNT_NAME);
+        mainUser.put(COLUMN_USER_EMAIL, SessionManager.MAIN_ACCOUNT_EMAIL);
+        mainUser.put(COLUMN_USER_PASSWORD, SessionManager.MAIN_ACCOUNT_PASS);
+        mainUser.put(COLUMN_USER_ROLE, "Main Account");
+        db.insertWithOnConflict(TABLE_USERS, null, mainUser, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    public boolean registerUser(String fullName, String email, String password) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        createUsersTableAndSeedMainAccount(db);
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_USER_NAME, fullName.trim());
+        values.put(COLUMN_USER_EMAIL, email.trim().toLowerCase());
+        values.put(COLUMN_USER_PASSWORD, password);
+        values.put(COLUMN_USER_ROLE, "Explorer");
+        long result = db.insert(TABLE_USERS, null, values);
+        return result != -1;
+    }
+
+    public boolean isEmailRegistered(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_USERS, new String[]{COLUMN_USER_ID},
+                "LOWER(" + COLUMN_USER_EMAIL + ") = ?", new String[]{email.trim().toLowerCase()},
+                null, null, null);
+        boolean exists = (cursor != null && cursor.getCount() > 0);
+        if (cursor != null) cursor.close();
+        return exists;
+    }
+
+    public String[] authenticateUser(String email, String password) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        createUsersTableAndSeedMainAccount(db);
+        Cursor cursor = db.query(TABLE_USERS,
+                new String[]{COLUMN_USER_NAME, COLUMN_USER_EMAIL, COLUMN_USER_ROLE},
+                "LOWER(" + COLUMN_USER_EMAIL + ") = ? AND " + COLUMN_USER_PASSWORD + " = ?",
+                new String[]{email.trim().toLowerCase(), password},
+                null, null, null);
+        String[] result = null;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                result = new String[]{
+                        cursor.getString(0),
+                        cursor.getString(1),
+                        cursor.getString(2)
+                };
+            }
+            cursor.close();
+        }
+        return result;
     }
 
     public boolean addFavorite(int destinationId) {

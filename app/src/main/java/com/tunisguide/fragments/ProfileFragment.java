@@ -2,6 +2,7 @@ package com.tunisguide.fragments;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -16,16 +17,18 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.card.MaterialCardView;
 import com.tunisguide.R;
+import com.tunisguide.activities.AuthActivity;
 import com.tunisguide.data.DestinationRepository;
 import com.tunisguide.database.DatabaseHelper;
+import com.tunisguide.utils.SessionManager;
 
 public class ProfileFragment extends Fragment {
 
     private static final String PREFS_NAME = "tunisguide_prefs";
     private static final String KEY_LANGUAGE_INDEX = "pref_language_index";
 
-    private TextView tvFavoritesCount, tvDestinationsCount, tvRatingsCount, tvCurrentLanguage;
-    private MaterialCardView cardLanguage;
+    private TextView tvProfileName, tvProfileEmail, tvFavoritesCount, tvDestinationsCount, tvRatingsCount, tvCurrentLanguage;
+    private MaterialCardView cardLanguage, cardLogout;
 
     private final String[] languages = {"English (US)", "Français (French)", "العربية (Arabic)"};
     private int selectedLanguageIndex = 0;
@@ -39,20 +42,28 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        tvProfileName = view.findViewById(R.id.tvProfileName);
+        tvProfileEmail = view.findViewById(R.id.tvProfileEmail);
         tvFavoritesCount = view.findViewById(R.id.tvProfileFavoritesCount);
         tvDestinationsCount = view.findViewById(R.id.tvProfileDestinationsCount);
         tvRatingsCount = view.findViewById(R.id.tvProfileRatingsCount);
         tvCurrentLanguage = view.findViewById(R.id.tvCurrentLanguage);
         cardLanguage = view.findViewById(R.id.cardLanguagePreference);
+        cardLogout = view.findViewById(R.id.cardLogout);
 
+        loadSessionInfo();
         loadLanguagePreference();
         cardLanguage.setOnClickListener(v -> showLanguageDialog());
+        if (cardLogout != null) {
+            cardLogout.setOnClickListener(v -> performLogout());
+        }
     }
 
     @Override
     public void onResume() {
         super.onResume();
         if (getContext() != null) {
+            loadSessionInfo();
             DatabaseHelper db = DatabaseHelper.getInstance(requireContext());
             int count = db.getFavoriteCount();
             tvFavoritesCount.setText(String.valueOf(count));
@@ -65,6 +76,30 @@ public class ProfileFragment extends Fragment {
                 tvRatingsCount.setText(String.valueOf(ratedCount));
             }
             loadLanguagePreference();
+        }
+    }
+
+    private void loadSessionInfo() {
+        if (getContext() == null) return;
+        if (tvProfileName != null) {
+            tvProfileName.setText(SessionManager.getUserName(requireContext()));
+        }
+        if (tvProfileEmail != null) {
+            String email = SessionManager.getUserEmail(requireContext());
+            String role = SessionManager.getUserRole(requireContext());
+            tvProfileEmail.setText(email + " • " + role);
+        }
+    }
+
+    private void performLogout() {
+        if (getContext() == null) return;
+        SessionManager.logout(requireContext());
+        Toast.makeText(requireContext(), "Déconnexion réussie", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(requireContext(), AuthActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        if (getActivity() != null) {
+            getActivity().finish();
         }
     }
 

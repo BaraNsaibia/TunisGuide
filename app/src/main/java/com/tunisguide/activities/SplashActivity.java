@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.tunisguide.R;
+import com.tunisguide.utils.SessionManager;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -28,7 +29,10 @@ public class SplashActivity extends AppCompatActivity {
         }
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            Intent intent = new Intent(SplashActivity.this, MainActivity.class);
+            Class<?> targetActivity = SessionManager.isLoggedIn(SplashActivity.this)
+                    ? MainActivity.class
+                    : AuthActivity.class;
+            Intent intent = new Intent(SplashActivity.this, targetActivity);
             startActivity(intent);
             finish();
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
