@@ -12,10 +12,10 @@
 Designed as an individual **University Practical Examination Project**, the application adheres to strict architectural criteria:
 - **100% Java** (No Kotlin).
 - **100% XML Layouts** (No Jetpack Compose).
-- **SQLite Local Persistence** for saved places.
+- **SQLite Local Persistence** for saved places (`favorites`) and interactive 5-star user ratings (`ratings`).
 - **Retrofit 2 + Gson** for asynchronous live external weather telemetry via the **Open-Meteo API**.
 - **Interactive OpenStreetMap** integration powered by **osmdroid**.
-- **High-resolution genuine photographs** of 12 iconic Tunisian destinations bundled locally.
+- **High-resolution genuine photographs** of 13 iconic Tunisian destinations bundled locally.
 
 ---
 
@@ -64,6 +64,7 @@ The application features 12 verified Tunisian destinations with detailed histori
 10. **Ichkeul National Park** (*Bizerte*) — UNESCO Biosphere lake and mountain haven for migratory pink flamingos and waterbirds.
 11. **Bizerte Old Port & Kasbah** (*Bizerte*) — Africa's northernmost historic canal port with painted fishing boats and Ottoman ramparts.
 12. **Ribat of Monastir** (*Monastir*) — 8th-century Islamic coastal fortress with a soaring spiral watchtower overlooking the sea.
+13. **Majen Smewi** (*Sidi Bouzid / Sidi Ali Ben Aoun*) — Historic stepped rainwater basin and traditional hydraulic engineering heritage in Sidi Ali Ben Aoun.
 
 *(Full image attribution and licensing recorded in [ATTRIBUTION.md](ATTRIBUTION.md)).*
 
@@ -78,13 +79,13 @@ app/src/main/java/com/tunisguide/
 ├── activities/
 │   ├── SplashActivity.java           # Animated brand introduction
 │   ├── MainActivity.java             # Main dashboard hosting BottomNavigationView & fragments
-│   └── DestinationDetailActivity.java# Rich destination view with live weather API telemetry
+│   └── DestinationDetailActivity.java# Rich destination view with live weather API & 5-star rating
 ├── fragments/
 │   ├── HomeFragment.java             # Featured hero card, popular carousel, category chips
 │   ├── ExploreFragment.java          # Real-time search, governorate & category filters, sorting
 │   ├── MapFragment.java              # Interactive OpenStreetMap with markers & preview card
 │   ├── FavoritesFragment.java        # SQLite-backed saved places with empty state
-│   └── ProfileFragment.java          # Travel stats, language selector, project info
+│   └── ProfileFragment.java          # Travel stats (destinations, saved, rated), language selector
 ├── adapters/
 │   ├── CategoryAdapter.java          # Horizontal filter chips adapter
 │   ├── DestinationCardAdapter.java   # Vertical destination card list adapter
@@ -92,7 +93,7 @@ app/src/main/java/com/tunisguide/
 ├── models/
 │   └── Destination.java              # Serializable POJO for tourist destinations
 ├── database/
-│   └── DatabaseHelper.java           # SQLiteOpenHelper for favorite destinations persistence
+│   └── DatabaseHelper.java           # SQLiteOpenHelper (v2) for favorites & ratings persistence
 ├── api/
 │   ├── CurrentWeather.java           # Gson model for current weather conditions
 │   ├── HourlyData.java               # Gson model for relative humidity telemetry
