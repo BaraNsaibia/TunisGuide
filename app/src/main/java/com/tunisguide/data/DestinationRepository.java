@@ -218,6 +218,22 @@ public class DestinationRepository {
                 4.8f, 1680,
                 false, true
         ));
+
+        allDestinations.add(new Destination(
+                13,
+                "Majen Smewi",
+                "Sidi Bouzid",
+                "Historical",
+                R.drawable.majen_smewi,
+                "majen_smewi",
+                "Historic stepped rainwater basin and traditional hydraulic heritage in Sidi Ali Ben Aoun.",
+                "Majen Smewi (الماجل السماوي) is an authentic historical hydraulic basin situated in the delegacy of Sidi Ali Ben Aoun within the governorate of Sidi Bouzid. Featuring distinctive tiered circular stone walls and a descending staircase, this monumental reservoir represents centuries of ingenious central Tunisian water conservation, designed to capture seasonal runoff from surrounding steppe hills to sustain communities, travelers, and livestock in an arid climate.",
+                "In the arid central plains of Tunisia, water catchment architectures—known as 'Majen'—date back to Roman and early Islamic hydraulic traditions, notably echoing the engineering mastery of the Aghlabid water reservoirs. Majen Smewi stands as a testament to the ancestral ingenuity of Sidi Ali Ben Aoun, preserving an essential communal lifeline and an intriguing monument of regional historical craftsmanship.",
+                Arrays.asList("Stepped Stone Cistern Architecture", "Rainwater Catchment Engineering", "Sidi Ali Ben Aoun Cultural Heritage", "Steppe Landscape Panoramas", "Traditional Hydraulic Heritage"),
+                34.8580, 9.1250,
+                4.8f, 850,
+                false, true
+        ));
     }
 
     public List<Destination> getAllDestinations(Context context) {

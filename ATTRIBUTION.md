@@ -22,6 +22,7 @@ All destination photographs bundled inside `app/src/main/res/drawable/` are genu
 | `ichkeul.jpg` | Ichkeul National Park Lake, Bizerte | [File:Ichkeul Lake.jpg](https://commons.wikimedia.org/wiki/File:Ichkeul_Lake.jpg) | CC BY-SA 4.0 |
 | `bizerte.jpg` | Old Port (Vieux Port) & Kasbah, Bizerte | [File:Vieux port de Bizerte.jpg](https://commons.wikimedia.org/wiki/File:Vieux_port_de_Bizerte.jpg) | CC BY-SA 3.0 |
 | `monastir.jpg` | Ribat Fortress of Monastir, Monastir | [File:Ribat of Monastir, Tunisia.jpg](https://commons.wikimedia.org/wiki/File:Ribat_of_Monastir,_Tunisia.jpg) | CC BY-SA 4.0 |
+| `majen_smewi.jpg` | Majen Smewi Hydraulic Cistern, Sidi Ali Ben Aoun, Sidi Bouzid | User-contributed local heritage photograph | Educational & Examination Use |
 
 ---
 
