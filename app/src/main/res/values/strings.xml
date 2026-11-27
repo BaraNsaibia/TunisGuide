@@ -52,6 +52,7 @@
 
     <!-- Profile & Settings -->
     <string name="profile_title">Profile &amp; Settings</string>
+    <string name="settings_title">Preferences</string>
     <string name="user_name">Tunisia Explorer</string>
     <string name="user_status">Adventure &amp; Heritage Traveler</string>
     <string name="stat_destinations">12 Dest.</string>

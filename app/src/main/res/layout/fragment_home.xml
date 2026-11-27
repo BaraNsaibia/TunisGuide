@@ -14,7 +14,7 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Top Header & Greeting -->
+        <!-- Top Header & Branding with Authentic Emblem -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -25,11 +25,22 @@
             android:paddingTop="36dp"
             android:paddingBottom="8dp">
 
-            <ImageView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:src="@drawable/ic_tunisguide_logo"
-                android:layout_marginEnd="12dp" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="@color/primary"
+                android:layout_marginEnd="12dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/app_logo"
+                    android:contentDescription="@string/app_name" />
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -40,11 +51,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Welcome Traveler"
+                    android:text="EXPLORE TUNISIA"
                     android:textColor="@color/secondary"
-                    android:textSize="13sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.05" />
+                    android:letterSpacing="0.08" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -58,10 +69,10 @@
             <!-- Quick Map Shortcut Icon -->
             <ImageView
                 android:id="@+id/btnHeaderMap"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_round_circle"
-                android:padding="9dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_chip_unselected"
+                android:padding="10dp"
                 android:src="@drawable/ic_map"
                 app:tint="@color/primary"
                 android:clickable="true"
@@ -77,8 +88,8 @@
             android:layout_marginEnd="20dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="3dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp"
             android:clickable="true"
@@ -96,7 +107,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_search"
-                    app:tint="@color/secondary"
+                    app:tint="@color/primary"
                     android:layout_marginEnd="12dp" />
 
                 <TextView
@@ -111,7 +122,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/ic_filter"
-                    app:tint="@color/text_muted" />
+                    app:tint="@color/secondary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -135,9 +146,10 @@
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="20dp"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="5dp"
-            app:strokeWidth="0dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_stroke"
             android:clickable="true"
             android:focusable="true">
 
@@ -166,7 +178,7 @@
                     android:layout_margin="14dp"
                     android:background="@drawable/bg_badge_rounded"
                     android:text="★ MUST VISIT"
-                    android:textColor="@color/accent_sand"
+                    android:textColor="@color/surface_white"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -210,7 +222,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_location"
-                            app:tint="@color/accent_sand"
+                            app:tint="@color/surface_white"
                             android:layout_marginEnd="4dp" />
 
                         <TextView
@@ -218,14 +230,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Tunis, Tunisia"
-                            android:textColor="#E0E6ED"
+                            android:textColor="#E2E8F0"
                             android:textSize="13sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="  •  "
-                            android:textColor="#A0AEC0" />
+                            android:textColor="#94A3B8" />
 
                         <ImageView
                             android:layout_width="14dp"
@@ -292,7 +304,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/view_all"
-                android:textColor="@color/secondary"
+                android:textColor="@color/primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:padding="4dp"
