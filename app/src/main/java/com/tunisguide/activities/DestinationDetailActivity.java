@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.tunisguide.R;
 import com.tunisguide.api.CurrentWeather;
 import com.tunisguide.api.RetrofitClient;
@@ -35,6 +36,13 @@ public class DestinationDetailActivity extends AppCompatActivity {
     private TextView tvCategory, tvTitle, tvGov, tvRating, tvReviewCount;
     private TextView tvDescription, tvHistory, tvCoordinates;
     private LinearLayout layoutAttractions;
+
+    // Interactive rating components
+    private final ImageView[] starViews = new ImageView[5];
+    private TextView tvRatingFeedback, btnResetRating;
+    private MaterialCardView cardRateDestination;
+    private View layoutHeaderRating;
+    private androidx.core.widget.NestedScrollView scrollDetail;
 
     // Weather components
     private ProgressBar pbWeather;
@@ -79,6 +87,18 @@ public class DestinationDetailActivity extends AppCompatActivity {
         tvCoordinates = findViewById(R.id.tvCoordinates);
         layoutAttractions = findViewById(R.id.layoutAttractionsList);
 
+        // Rating Views
+        starViews[0] = findViewById(R.id.star1);
+        starViews[1] = findViewById(R.id.star2);
+        starViews[2] = findViewById(R.id.star3);
+        starViews[3] = findViewById(R.id.star4);
+        starViews[4] = findViewById(R.id.star5);
+        tvRatingFeedback = findViewById(R.id.tvRatingFeedback);
+        btnResetRating = findViewById(R.id.btnResetRating);
+        cardRateDestination = findViewById(R.id.cardRateDestination);
+        layoutHeaderRating = findViewById(R.id.layoutHeaderRating);
+        scrollDetail = findViewById(R.id.scrollDetail);
+
         pbWeather = findViewById(R.id.pbWeatherLoading);
         layoutWeatherContent = findViewById(R.id.layoutWeatherContent);
         tvWeatherTemp = findViewById(R.id.tvWeatherTemp);
@@ -94,14 +114,17 @@ public class DestinationDetailActivity extends AppCompatActivity {
         tvTitle.setText(destination.getName());
         tvCategory.setText(destination.getCategory());
         tvGov.setText(destination.getGovernorate() + ", Tunisia");
-        tvRating.setText(String.format(Locale.US, "%.1f", destination.getRating()));
-        tvReviewCount.setText(String.format(Locale.US, " (%d reviews)", destination.getReviewCount()));
         tvDescription.setText(destination.getFullDescription());
         tvHistory.setText(destination.getHistoricalOverview());
 
         tvCoordinates.setText(String.format(Locale.US, "%.4f° N, %.4f° E", destination.getLatitude(), destination.getLongitude()));
 
         updateFavoriteButton(destination.isFavorite());
+
+        // Load & display user rating
+        float savedRating = DatabaseHelper.getInstance(this).getRating(destination.getId());
+        destination.setUserRating(savedRating);
+        updateRatingDisplay(savedRating);
 
         // Populate Attractions
         layoutAttractions.removeAllViews();
@@ -115,8 +138,68 @@ public class DestinationDetailActivity extends AppCompatActivity {
         }
     }
 
+    private void updateRatingDisplay(float userRating) {
+        int ratingInt = Math.round(userRating);
+        for (int i = 0; i < 5; i++) {
+            if (i < ratingInt) {
+                starViews[i].setImageResource(R.drawable.ic_star);
+                starViews[i].setColorFilter(0xFFF59E0B);
+            } else {
+                starViews[i].setImageResource(R.drawable.ic_star_border);
+                starViews[i].setColorFilter(getResources().getColor(R.color.text_muted));
+            }
+        }
+
+        if (userRating > 0f) {
+            String label;
+            if (userRating >= 5f) label = "5.0 ★ Exceptional!";
+            else if (userRating >= 4f) label = String.format(Locale.US, "%.0f.0 ★ Great experience!", userRating);
+            else if (userRating >= 3f) label = String.format(Locale.US, "%.0f.0 ★ Good visit", userRating);
+            else label = String.format(Locale.US, "%.0f.0 ★ Needs improvement", userRating);
+
+            tvRatingFeedback.setText("Your Rating: " + label + " (Saved)");
+            tvRatingFeedback.setTextColor(getResources().getColor(R.color.primary));
+            btnResetRating.setVisibility(View.VISIBLE);
+
+            tvRating.setText(String.format(Locale.US, "%.1f", destination.getEffectiveRating()));
+            tvReviewCount.setText(String.format(Locale.US, " (%d reviews • You rated %.0f★)",
+                    destination.getEffectiveReviewCount(), userRating));
+        } else {
+            tvRatingFeedback.setText("Tap a star to rate this destination");
+            tvRatingFeedback.setTextColor(getResources().getColor(R.color.text_secondary));
+            btnResetRating.setVisibility(View.GONE);
+
+            tvRating.setText(String.format(Locale.US, "%.1f", destination.getRating()));
+            tvReviewCount.setText(String.format(Locale.US, " (%d reviews)", destination.getReviewCount()));
+        }
+    }
+
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
+
+        // Setup 5 Interactive Stars
+        for (int i = 0; i < 5; i++) {
+            final float ratedValue = i + 1.0f;
+            starViews[i].setOnClickListener(v -> {
+                destination.setUserRating(ratedValue);
+                DatabaseHelper.getInstance(this).saveRating(destination.getId(), ratedValue);
+                updateRatingDisplay(ratedValue);
+                Toast.makeText(this, "Thank you! You rated " + destination.getName() + " " + (int)ratedValue + " ★", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        btnResetRating.setOnClickListener(v -> {
+            destination.setUserRating(0f);
+            DatabaseHelper.getInstance(this).removeRating(destination.getId());
+            updateRatingDisplay(0f);
+            Toast.makeText(this, "Rating removed", Toast.LENGTH_SHORT).show();
+        });
+
+        if (layoutHeaderRating != null && scrollDetail != null && cardRateDestination != null) {
+            layoutHeaderRating.setOnClickListener(v -> {
+                scrollDetail.post(() -> scrollDetail.smoothScrollTo(0, cardRateDestination.getTop()));
+            });
+        }
 
         btnFavorite.setOnClickListener(v -> {
             boolean newState = !destination.isFavorite();

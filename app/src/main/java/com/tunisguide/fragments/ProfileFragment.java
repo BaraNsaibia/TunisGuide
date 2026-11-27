@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.card.MaterialCardView;
 import com.tunisguide.R;
+import com.tunisguide.data.DestinationRepository;
 import com.tunisguide.database.DatabaseHelper;
 
 public class ProfileFragment extends Fragment {
@@ -23,7 +24,7 @@ public class ProfileFragment extends Fragment {
     private static final String PREFS_NAME = "tunisguide_prefs";
     private static final String KEY_LANGUAGE_INDEX = "pref_language_index";
 
-    private TextView tvFavoritesCount, tvCurrentLanguage;
+    private TextView tvFavoritesCount, tvDestinationsCount, tvRatingsCount, tvCurrentLanguage;
     private MaterialCardView cardLanguage;
 
     private final String[] languages = {"English (US)", "Français (French)", "العربية (Arabic)"};
@@ -39,6 +40,8 @@ public class ProfileFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         tvFavoritesCount = view.findViewById(R.id.tvProfileFavoritesCount);
+        tvDestinationsCount = view.findViewById(R.id.tvProfileDestinationsCount);
+        tvRatingsCount = view.findViewById(R.id.tvProfileRatingsCount);
         tvCurrentLanguage = view.findViewById(R.id.tvCurrentLanguage);
         cardLanguage = view.findViewById(R.id.cardLanguagePreference);
 
@@ -50,8 +53,17 @@ public class ProfileFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (getContext() != null) {
-            int count = DatabaseHelper.getInstance(requireContext()).getFavoriteCount();
+            DatabaseHelper db = DatabaseHelper.getInstance(requireContext());
+            int count = db.getFavoriteCount();
             tvFavoritesCount.setText(String.valueOf(count));
+            if (tvDestinationsCount != null) {
+                int total = DestinationRepository.getInstance().getAllDestinations(null).size();
+                tvDestinationsCount.setText(String.valueOf(total));
+            }
+            if (tvRatingsCount != null) {
+                int ratedCount = db.getRatedCount();
+                tvRatingsCount.setText(String.valueOf(ratedCount));
+            }
             loadLanguagePreference();
         }
     }

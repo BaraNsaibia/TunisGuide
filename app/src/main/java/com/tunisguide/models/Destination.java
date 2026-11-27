@@ -21,6 +21,7 @@ public class Destination implements Serializable {
     private boolean isFeatured;
     private boolean isPopular;
     private boolean isFavorite;
+    private float userRating = 0f;
 
     public Destination(int id, String name, String governorate, String category,
                        int imageResId, String imageResourceName,
@@ -66,4 +67,19 @@ public class Destination implements Serializable {
     public boolean isPopular() { return isPopular; }
     public boolean isFavorite() { return isFavorite; }
     public void setFavorite(boolean favorite) { isFavorite = favorite; }
+
+    public float getUserRating() { return userRating; }
+    public void setUserRating(float userRating) { this.userRating = userRating; }
+    public boolean hasUserRated() { return userRating > 0f; }
+
+    public float getEffectiveRating() {
+        if (userRating > 0f) {
+            return (float) (((double) rating * reviewCount + userRating) / (reviewCount + 1));
+        }
+        return rating;
+    }
+
+    public int getEffectiveReviewCount() {
+        return userRating > 0f ? reviewCount + 1 : reviewCount;
+    }
 }

@@ -110,4 +110,26 @@ public class DestinationRepositoryTest {
         assertTrue(govs.contains("Mahdia"));
         assertTrue(govs.contains("Kebili"));
     }
+
+    @Test
+    public void testUserRatingFunctionality() {
+        Destination dest = repository.getAllDestinations(null).get(0);
+        assertNotNull(dest);
+        assertFalse(dest.hasUserRated());
+        assertEquals(0f, dest.getUserRating(), 0.01);
+        float originalRating = dest.getRating();
+        int originalReviews = dest.getReviewCount();
+
+        // Simulate user rating 5.0
+        dest.setUserRating(5.0f);
+        assertTrue(dest.hasUserRated());
+        assertEquals(5.0f, dest.getUserRating(), 0.01);
+        assertEquals(originalReviews + 1, dest.getEffectiveReviewCount());
+        assertTrue(dest.getEffectiveRating() >= originalRating);
+
+        // Reset rating
+        dest.setUserRating(0f);
+        assertFalse(dest.hasUserRated());
+        assertEquals(originalReviews, dest.getEffectiveReviewCount());
+    }
 }

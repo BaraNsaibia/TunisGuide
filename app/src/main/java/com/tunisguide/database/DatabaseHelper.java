@@ -11,11 +11,16 @@ import java.util.Set;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "tunisguide.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public static final String TABLE_FAVORITES = "favorites";
     public static final String COLUMN_ID = "destination_id";
     public static final String COLUMN_TIMESTAMP = "added_timestamp";
+
+    public static final String TABLE_RATINGS = "ratings";
+    public static final String COLUMN_RATING_DEST_ID = "destination_id";
+    public static final String COLUMN_RATING_VALUE = "rating";
+    public static final String COLUMN_RATING_TIMESTAMP = "timestamp";
 
     private static DatabaseHelper instance;
 
@@ -32,16 +37,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String createTable = "CREATE TABLE " + TABLE_FAVORITES + " (" +
+        String createFavoritesTable = "CREATE TABLE IF NOT EXISTS " + TABLE_FAVORITES + " (" +
                 COLUMN_ID + " INTEGER PRIMARY KEY, " +
                 COLUMN_TIMESTAMP + " INTEGER NOT NULL)";
-        db.execSQL(createTable);
+        db.execSQL(createFavoritesTable);
+
+        String createRatingsTable = "CREATE TABLE IF NOT EXISTS " + TABLE_RATINGS + " (" +
+                COLUMN_RATING_DEST_ID + " INTEGER PRIMARY KEY, " +
+                COLUMN_RATING_VALUE + " REAL NOT NULL, " +
+                COLUMN_RATING_TIMESTAMP + " INTEGER NOT NULL)";
+        db.execSQL(createRatingsTable);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_FAVORITES);
-        onCreate(db);
+        if (oldVersion < 2) {
+            String createRatingsTable = "CREATE TABLE IF NOT EXISTS " + TABLE_RATINGS + " (" +
+                    COLUMN_RATING_DEST_ID + " INTEGER PRIMARY KEY, " +
+                    COLUMN_RATING_VALUE + " REAL NOT NULL, " +
+                    COLUMN_RATING_TIMESTAMP + " INTEGER NOT NULL)";
+            db.execSQL(createRatingsTable);
+        }
     }
 
     public boolean addFavorite(int destinationId) {
@@ -88,6 +104,54 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public int getFavoriteCount() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_FAVORITES, null);
+        int count = 0;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
+            cursor.close();
+        }
+        return count;
+    }
+
+    public boolean saveRating(int destinationId, float rating) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_RATING_DEST_ID, destinationId);
+        values.put(COLUMN_RATING_VALUE, rating);
+        values.put(COLUMN_RATING_TIMESTAMP, System.currentTimeMillis());
+        long result = db.insertWithOnConflict(TABLE_RATINGS, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        return result != -1;
+    }
+
+    public float getRating(int destinationId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_RATINGS, new String[]{COLUMN_RATING_VALUE},
+                COLUMN_RATING_DEST_ID + " = ?", new String[]{String.valueOf(destinationId)},
+                null, null, null);
+        float rating = 0f;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                rating = cursor.getFloat(0);
+            }
+            cursor.close();
+        }
+        return rating;
+    }
+
+    public boolean hasRated(int destinationId) {
+        return getRating(destinationId) > 0f;
+    }
+
+    public boolean removeRating(int destinationId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_RATINGS, COLUMN_RATING_DEST_ID + " = ?", new String[]{String.valueOf(destinationId)});
+        return rows > 0;
+    }
+
+    public int getRatedCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_RATINGS, null);
         int count = 0;
         if (cursor != null) {
             if (cursor.moveToFirst()) {

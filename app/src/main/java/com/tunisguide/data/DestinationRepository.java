@@ -325,6 +325,7 @@ public class DestinationRepository {
         Set<Integer> favIds = db.getFavoriteIds();
         for (Destination d : allDestinations) {
             d.setFavorite(favIds.contains(d.getId()));
+            d.setUserRating(db.getRating(d.getId()));
         }
     }
 }

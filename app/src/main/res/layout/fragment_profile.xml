@@ -13,7 +13,7 @@
         android:orientation="vertical"
         android:paddingBottom="32dp">
 
-        <!-- Top Profile Card Banner -->
+        <!-- Top Profile Card Banner in Deep Mediterranean Blue -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,8 +22,9 @@
             android:layout_marginTop="36dp"
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="24dp"
-            app:cardElevation="3dp"
-            app:strokeWidth="0dp">
+            app:cardElevation="4dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_stroke">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -33,12 +34,21 @@
                 android:padding="24dp"
                 android:gravity="center">
 
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:src="@drawable/ic_tunisguide_logo"
-                    android:background="@drawable/bg_round_circle"
-                    android:padding="6dp" />
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    app:cardCornerRadius="43dp"
+                    app:cardElevation="4dp"
+                    app:strokeWidth="2.5dp"
+                    app:strokeColor="@color/surface_white">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/app_logo"
+                        android:contentDescription="Profile Picture" />
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -53,7 +63,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/user_status"
-                    android:textColor="@color/accent_sand"
+                    android:textColor="#CBD5E1"
                     android:textSize="13sp"
                     android:layout_marginTop="2dp" />
 
@@ -74,9 +84,10 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvProfileDestinationsCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="12"
+                            android:text="13"
                             android:textColor="@color/surface_white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -106,14 +117,43 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/accent_sand"
+                            android:textColor="@color/surface_white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/stat_favorites"
+                            android:text="Saved Places"
+                            android:textColor="#CBD5E1"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#33FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvProfileRatingsCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/surface_white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rated"
                             android:textColor="#CBD5E1"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -133,7 +173,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="24"
+                            android:text="11"
                             android:textColor="@color/surface_white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -146,22 +186,23 @@
                             android:textSize="11sp" />
                     </LinearLayout>
                 </LinearLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Preferences & Settings Options -->
+        <!-- Preferences Section Title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:text="Preferences"
+            android:text="@string/settings_title"
             android:textColor="@color/text_navy"
             android:textSize="16sp"
             android:textStyle="bold" />
 
-        <!-- Language Preference Item -->
+        <!-- Language Preference Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardLanguagePreference"
             android:layout_width="match_parent"
@@ -188,7 +229,7 @@
                     android:layout_height="24dp"
                     android:src="@drawable/ic_language"
                     app:tint="@color/primary"
-                    android:layout_marginEnd="14dp" />
+                    android:layout_marginEnd="16dp" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -280,7 +321,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_author"
-                    android:textColor="@color/secondary"
+                    android:textColor="@color/primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
